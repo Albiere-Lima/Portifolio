@@ -1,0 +1,10 @@
+{
+  "description": "Apresente projetos, habilidades e experiência em um portfólio pessoal moderno, com navegação intuitiva e contato direto para atrair clientes e oportunidades.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

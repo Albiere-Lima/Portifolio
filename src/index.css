@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+@import 'tailwindcss';
+
+/* ---------- Tema (escuro por padrão; .light no <html> inverte) ---------- */
+:root {
+  --bg: #0a0a0c;
+  --card: #141417;
+  --fg: #f4f4f6;
+  --muted: #9a9aa6;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #10b981; /* troque para #3B82F6 para azul cobalto */
+  --accent-fg: #04130d;
+  --glass: rgba(20, 20, 23, 0.6);
+}
+html.light {
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --fg: #0f0f12;
+  --muted: #5f5f6b;
+  --line: rgba(0, 0, 0, 0.09);
+  --accent: #059669;
+  --accent-fg: #ffffff;
+  --glass: rgba(255, 255, 255, 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-glass: var(--glass);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    transition: background 0.3s, color 0.3s;
+  }
+  section[id] { scroll-margin-top: 6rem; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+}
+
+/* Cartão com brilho na borda seguindo o cursor */
+.glow-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.3s, box-shadow 0.35s;
+}
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+.glow-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+.glow-card:hover::before { opacity: 1; }
+
+/* Animação de entrada */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .glow-card:hover { transform: none; }
+}
