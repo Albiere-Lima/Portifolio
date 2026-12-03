@@ -29,9 +29,9 @@ jobs:
       - name: Build
         run: |
           npm run build
-          # Garantir que o favicon está no lugar certo
+          # Garantir que os arquivos estáticos estão no lugar certo
           cp public/favicon.png dist/
-          cp public/Albiere.jpeg dist/
+          cp public/Albiere.jpeg dist/assets/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
