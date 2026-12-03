@@ -144,6 +144,36 @@ export const PORTFOLIO_DATA = {
       live: "",
       featured: false,
     },
+    {
+      title: "Flow PDV V2 - Frontend",
+      category: "Web",
+      description: "Sistema de ponto de venda responsivo.",
+      details:
+        "Aplicação web moderna para gestão de vendas, com interface intuitiva, controle de estoque e emissão de recibos. Desenvolvida com React e TypeScript.",
+      challenge:
+        "Criar interface de ponto de venda rápida e intuitiva, com foco em performance e usabilidade. Utilizei componentes reutilizáveis e estado local gerenciado com hooks.",
+      tags: ["TypeScript", "React", "Vite", "CSS", "REST API"],
+      cover: "https://picsum.photos/seed/flow-pdv-frontend/1200/800",
+      gallery: [],
+      repo: "https://github.com/Flow-Dev-s/Flow-PDV-V2-FrontEnd",
+      live: "",
+      featured: false,
+    },
+    {
+      title: "Flow PDV V2 - Backend",
+      category: "Backend",
+      description: "API REST para sistema de ponto de venda.",
+      details:
+        "Serviço backend em Java com Spring Boot que fornece endpoints REST para gestão de produtos, vendas, estoque e relatórios. Inclui autenticação JWT e validações de negócio.",
+      challenge:
+        "Desenvolver uma API robusta e segura para operações de ponto de venda. Utilizei Spring Security, validações rigorosas e boas práticas de design de API REST.",
+      tags: ["Java", "Spring Boot", "REST API", "MySQL", "JWT"],
+      cover: "https://picsum.photos/seed/flow-pdv-backend/1200/800",
+      gallery: [],
+      repo: "https://github.com/Flow-Dev-s/Flow-PDV-V2-BackEnd",
+      live: "",
+      featured: false,
+    },
   ],
 
   skills: [
