@@ -20,7 +20,7 @@ export const PORTFOLIO_DATA = {
     available: true,
     availabilityText: "Disponível para novos projetos",
     unavailableText: "Agenda fechada no momento",
-    avatar: "assets/Albiere.jpeg",
+    avatar: "/Albiere.jpeg",
     cta: { primary: "Ver projetos", secondary: "Contato rápido" },
   },
 
