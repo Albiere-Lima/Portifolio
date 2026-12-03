@@ -57,7 +57,7 @@ export const PORTFOLIO_DATA = {
       cover: "https://picsum.photos/seed/transparency-system/1200/800",
       gallery: [],
       repo: "https://github.com/Albiere-Lima/TransparencySystem-FrontEnd",
-      live: "https://albiere-lima.github.io/Wrath-Site/",
+      live: "https://albiere-lima.github.io/Portifolio/",
       featured: true,
     },
     {

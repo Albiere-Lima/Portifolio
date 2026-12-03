@@ -1,43 +1,82 @@
-# figma-make-app
+# Portfólio Pessoal - GitHub Pages
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Site estático de Portfólio pessoal com React, Vite e Tailwind CSS.
 
-## Development Server
+## 🚀 Deploy para GitHub Pages
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+### Passo 1: Configurar nome do repositório
+Altere o nome do repositório para: `Portifolio`
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+### Passo 2: Configurar GitHub Pages
+1. Acesse as **Settings** do repositório
+2. Em **Pages**, selecione:
+   - **Source**: `GitHub Actions`
+   - Ou `Deploy from a branch` → `main` → `/ (root)`
 
-## Project Structure
+### Passo 3: Deployment via gh-pages
+Instale gh-pages e faça o deploy:
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+```bash
+npm install --save-dev gh-pages
+npm run deploy
+```
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+### Passo 4: Configurar redirect (opcional)
+Para URLs amigáveis, crie um arquivo `public/_redirects` (se usando Netlify) ou configure no GitHub Pages Settings.
 
-## Dependencies
+## 🛠️ Desenvolvimento Local
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+```bash
+npm install      # Instala dependências (inclui gh-pages)
+npm run dev      # Desenvolvimento em http://localhost:5173
+npm run build    # Build para produção (saída em /dist)
+npm run preview  # Preview da build localmente
+npm run deploy   # Build + deploy para GitHub Pages
+```
 
-## Styling
+## 📁 Estrutura do projeto
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+- `src/App.tsx` - Componente principal com todas as seções
+- `src/data.ts` - Todos os dados do portfólio (editar aqui para atualizar)
+- `src/index.css` - Estilos globais com Tailwind CSS v4
+- `index.html` - HTML shell com meta tags para SEO
+- `public/Albiere.jpeg` - Foto do autor
+- `public/favicon.png` - Ícone do site
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+## 🎨 Personalização
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+Edite `src/data.ts` para atualizar:
+- Dados pessoais (`person`)
+- Informações de contato (`contact`)
+- Projetos (`projects`)
+- Habilidades (`skills`)
+- Timeline de experiênções (`timeline`)
 
-## Code quality
+## 🔧 Tecnologias
 
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+- **React 19** + React DOM 19 (componentes funcionais)
+- **Vite 8** (build e dev server rápido)
+- **TypeScript 5.7** (tipagem estática)
+- **Tailwind CSS v4** (estilização utility-first)
+- **lucide-react** (ícones customizados)
+
+## 📊 SEO e Metadados
+
+O `index.html` inclui:
+- Meta descrição e autor
+- Open Graph tags (título, descrição, imagem)
+- Twitter Cards
+- Favicon e Apple Touch Icon
+
+## 🌐 URLs
+
+- **Portfólio**: https://albiere-lima.github.io/Portifolio/
+- **GitHub**: https://github.com/Albiere-Lima
+- **LinkedIn**: https://linkedin.com/in/albiere-lima-65b717315
+
+## 📝 Notas de Deploy
+
+1. Após o primeiro deploy, GitHub Pages pode demorar alguns minutos para ficar ativo
+2. As URLs dos projetos no `data.ts` devem apontar para os repositórios corretos
+3. Para mudar o título do site, edite o `<title>` no `index.html`
+4. O avatar deve estar em `public/Albiere.jpeg`
