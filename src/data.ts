@@ -114,6 +114,36 @@ export const PORTFOLIO_DATA = {
       live: "https://albiere-lima.github.io/Wrath-Site/",
       featured: false,
     },
+    {
+      title: "Transparency System - FrontEnd",
+      category: "Web",
+      description: "Interface de usuário para o sistema de transparência pública.",
+      details:
+        "Aplicação React que consumia uma API REST para exibir dados de recursos públicos de forma clara e acessível. Incluía gráficos interativos e tabelas responsivas.",
+      challenge:
+        "Consumir uma API complexa e renderizar dados públicos de forma intuitiva. Criei componentes reutilizáveis e gráficos dinâmicos usando Chart.js e CSS Grid.",
+      tags: ["TypeScript", "React", "Chart.js", "CSS", "REST API"],
+      cover: "https://picsum.photos/seed/transparency-frontend/1200/800",
+      gallery: [],
+      repo: "https://github.com/Albiere-Lima/TransparencySystem-FrontEnd",
+      live: "https://albiere-lima.github.io/Portifolio/",
+      featured: true,
+    },
+    {
+      title: "Overflow Store App",
+      category: "Web",
+      description: "Aplicativo de loja para a comunidade Overflow Dev.",
+      details:
+        "Plataforma web para gerenciamento de produtos e pedidos, com área administrativa e interface de usuário responsiva. Conectava-se a uma API Spring Boot para CRUD de produtos.",
+      challenge:
+        "Desenvolver uma interface de compras intuitiva com carrinho de session e checkout. Implementei autenticação JWT e validação de formulários.",
+      tags: ["TypeScript", "React", "Tailwind CSS", "JWT", "REST API"],
+      cover: "https://picsum.photos/seed/overflow-store/1200/800",
+      gallery: [],
+      repo: "https://github.com/Albiere-Lima/Overflow-Dev-Store-Frontend",
+      live: "",
+      featured: false,
+    },
   ],
 
   skills: [
